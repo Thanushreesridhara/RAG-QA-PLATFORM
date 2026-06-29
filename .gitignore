@@ -1,0 +1,21 @@
+# Environments
+.env
+.venv/
+env/
+venv/
+
+# Python Cache
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# IDEs and OS files
+.vscode/
+.idea/
+.DS_Store
+
+# RAG specific (optional but recommended)
+vector_store/
+chroma_db/
+*.pdf
