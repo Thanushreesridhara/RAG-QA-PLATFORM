@@ -22,7 +22,7 @@ class DocumentProcessor:
     """Process documents for RAG pipeline."""
 
     SUPPORTED_EXTENSIONS = {".pdf", ".txt", ".csv"}
-
+    #constructor initialization
     def __init__(
         self,
         chunk_size: int | None = None,
@@ -37,14 +37,14 @@ class DocumentProcessor:
         settings = get_settings()
         self.chunk_size = chunk_size or settings.chunk_size
         self.chunk_overlap = chunk_overlap or settings.chunk_overlap
-
+        #chunking method readily available in langchain framework
         self.text_splitter = RecursiveCharacterTextSplitter(
             chunk_size=self.chunk_size,
             chunk_overlap=self.chunk_overlap,
             separators=["\n\n", "\n", ". ", " ", ""],
             length_function=len,
         )
-
+        # Checking or info logger
         logger.info(
             f"DocumentProcessor initialized with chunk_size={self.chunk_size}, "
             f"chunk_overlap={self.chunk_overlap}"
@@ -133,11 +133,7 @@ class DocumentProcessor:
 
         return loaders[extension](file_path)
 
-    def load_from_upload(
-        self,
-        file: BinaryIO,
-        filename: str,
-    ) -> list[Document]:
+    def load_from_upload(self, file: BinaryIO, filename: str) -> list[Document]:
         """Load document from uploaded file.
 
         Args:

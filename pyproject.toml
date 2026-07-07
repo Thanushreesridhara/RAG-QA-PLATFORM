@@ -22,35 +22,29 @@ dependencies = [
     "fastapi",
     "uvicorn[standard]",
     "python-multipart",
-
     # LangChain & AI
     "langchain",
     "langchain-openai",
     "langchain-qdrant",
     "langchain-community",
     "langchain-text-splitters",
-
     # Vector Database
     "qdrant-client",
-
     # Document Processing
     "pypdf",
     "python-docx",
-
     # Configuration & Validation
     "pydantic",
     "pydantic-settings",
     "python-dotenv",
-
     # Logging & Monitoring
     "structlog",
-
     # HTTP Client
     "httpx",
-
     # Evaluation
-    "ragas>=0.1.0",
+    "ragas==0.3.7",
     "datasets>=2.14.0",
+    "langsmith==0.4.55",
 ]
 
 [project.optional-dependencies]
